@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Dự Tu Năm Thứ Nhất — Cổng Học Tập &amp; Slide Động</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">✝</span>
+        <span>Dự Tu Năm 1 <small style="font-weight:500;opacity:0.85;">Giáo Phận Vinh</small></span>
+      </a>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Tìm đề tài (Cầu nguyện, Abraham, Augustinô, Động lực, Giáo luật...)" />
+      </div>
+
+      <div>
+        <button id="openQuestionBtn" class="btn btn-primary" type="button">+ Gửi câu hỏi thảo luận</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner Slider động tự chuyển qua các nhóm đề tài -->
+    <section id="heroSlider" class="hero-slider" aria-label="Tổng quan chương trình Dự tu">
+      <div id="slidesTrack" class="slides-track">
+        <div class="hero-slide bg-1">
+          <div>
+            <span class="hero-tag">BAN MỤC VỤ ƠN GỌI GIÁO PHẬN VINH • 9 ĐỀ TÀI</span>
+            <h1>Cổng Học Hỏi &amp; Trình Chiếu Slide Động Lớp Dự Tu Năm 1</h1>
+            <p>
+              Toàn bộ 9 đề tài từ tài liệu Tòa Giám Mục Xã Đoài được biên soạn thành 135 slide trình chiếu động trực tuyến (15 slide/chủ đề) cùng file PowerPoint tải về.
+            </p>
+            <a href="slides.html?topic=1" class="btn btn-primary">▶ Bắt đầu từ Đề tài 1 →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>9 Đề tài đầy đủ</strong><span>Đề tài 1 đến Đề tài 9</span></div>
+            <div class="perk-card"><strong>15 Slide / Chủ đề</strong><span>Trình chiếu động tự chuyển</span></div>
+            <div class="perk-card"><strong>Link riêng từng bài</strong><span>Chia sẻ nhanh cho từng nhóm</span></div>
+            <div class="perk-card"><strong>Tải file PowerPoint</strong><span>Chỉnh sửa tự do khi thuyết trình</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide bg-2">
+          <div>
+            <span class="hero-tag">NHÓM CHỦ ĐỀ KINH THÁNH • ĐỀ TÀI 3 &amp; 4</span>
+            <h1>Ơn gọi trong Cựu Ước &amp; Tân Ước</h1>
+            <p>
+              Chiêm ngắm sự đáp trả của Abraham, Môsê, Êlia và bài học siêu thoát của cải qua câu chuyện người thanh niên giàu có (Mt 19,16-22).
+            </p>
+            <a href="#topicsSection" class="btn btn-primary" onclick="filterByCategory('Ơn gọi Kinh Thánh')">Xem nhóm Kinh Thánh →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Đề tài 3</strong><span>Abraham, Môsê &amp; Êlia</span></div>
+            <div class="perk-card"><strong>Đề tài 4</strong><span>Người thanh niên giàu có</span></div>
+            <div class="perk-card"><strong>30 Slides</strong><span>Bảng đối chiếu &amp; Câu hỏi nhóm</span></div>
+            <div class="perk-card"><strong>Ghi chú thuyết trình</strong><span>Tích hợp sẵn trên mỗi slide</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide bg-3">
+          <div>
+            <span class="hero-tag">BIỆN PHÂN &amp; ĐỘNG LỰC ƠN GỌI • ĐỀ TÀI 2 &amp; 6</span>
+            <h1>Hiểu đúng Ơn Thiên Triệu &amp; Thanh luyện Động lực</h1>
+            <p>
+              Phân tích 6 động lực ý thức, 10 động lực vô thức, dụ ngôn Lúa tốt – Cỏ lùng và quy định của Giáo luật 1983 (Điều 241 &amp; 1029).
+            </p>
+            <a href="#topicsSection" class="btn btn-primary" onclick="filterByCategory('Biện phân Ơn gọi')">Xem nhóm Biện phân →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Đề tài 2</strong><span>Ơn gọi: Hồng ân &amp; Chọn lựa</span></div>
+            <div class="perk-card"><strong>Đề tài 6</strong><span>Động lực Ý thức &amp; Vô thức</span></div>
+            <div class="perk-card"><strong>Gương Thánh nhân</strong><span>Đề tài 5: Thánh Augustinô</span></div>
+            <div class="perk-card"><strong>Thảo luận 30 phút</strong><span>Hệ thống câu hỏi cuối bài</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide bg-4">
+          <div>
+            <span class="hero-tag">PHÂN ĐỊNH BẬC SỐNG &amp; ĐIỀU KIỆN • ĐỀ TÀI 7, 8 &amp; 9</span>
+            <h1>Phân định Hôn nhân hay Tu trì &amp; 7 Điều kiện cốt lõi</h1>
+            <p>
+              Hướng dẫn 4 bước phân định ơn gọi, 4 nhân đức nhân bản trụ cột (Khôn ngoan, Công bình, Can đảm, Tiết độ) và bài chung Lớp I, II &amp; III.
+            </p>
+            <a href="#topicsSection" class="btn btn-primary" onclick="filterByCategory('Phân định & Điều kiện')">Xem nhóm Phân định →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Đề tài 7</strong><span>Dấu chỉ &amp; 4 cách phân định</span></div>
+            <div class="perk-card"><strong>Đề tài 8</strong><span>Độc thân Thánh hiến hay Hôn nhân</span></div>
+            <div class="perk-card"><strong>Đề tài 9</strong><span>7 Điều kiện ơn gọi Tu trì</span></div>
+            <div class="perk-card"><strong>Tài liệu chuẩn</strong><span>Ban Mục Vụ Ơn Gọi GP Vinh</span></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="prevSlideBtn" class="slider-arrow prev" type="button" aria-label="Slide trước">‹</button>
+      <button id="nextSlideBtn" class="slider-arrow next" type="button" aria-label="Slide tiếp theo">›</button>
+      <div id="sliderDots" class="slider-dots" aria-label="Chọn slide"></div>
+    </section>
+
+    <section id="topicsSection" class="toolbar">
+      <div id="categoryPills" class="cat-pills">
+        <button class="pill active" data-cat="Tất cả" type="button">Tất cả</button>
+        <button class="pill" data-cat="Đời sống Cầu nguyện" type="button">Đời sống Cầu nguyện</button>
+        <button class="pill" data-cat="Biện phân Ơn gọi" type="button">Biện phân Ơn gọi</button>
+        <button class="pill" data-cat="Ơn gọi Kinh Thánh" type="button">Ơn gọi Kinh Thánh</button>
+        <button class="pill" data-cat="Gương Thánh nhân" type="button">Gương Thánh nhân</button>
+        <button class="pill" data-cat="Phân định & Điều kiện" type="button">Phân định &amp; Điều kiện</button>
+      </div>
+      <span id="resultCount" style="font-size:0.9rem;color:var(--muted);font-weight:600;"></span>
+    </section>
+
+    <section id="topicGrid" class="topic-grid"></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Ban Mục Vụ Ơn Gọi Giáo Phận Vinh</strong> — Lớp Dự Tu Năm Thứ Nhất (Tài liệu Tòa Giám Mục Xã Đoài)
+      </div>
+      <div>
+        Hệ thống học hỏi &amp; trình chiếu slide động trực tuyến dành cho ứng sinh.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal gửi câu hỏi thảo luận -->
+  <div id="questionModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Gửi câu hỏi thảo luận nhóm</h3>
+        <button id="closeQuestionBtn" class="close-btn" type="button">✕</button>
+      </div>
+
+      <form id="questionForm">
+        <div class="form-group">
+          <label for="qTopic">Chọn Đề tài</label>
+          <select id="qTopic" required></select>
+        </div>
+        <div class="form-group">
+          <label for="qStudent">Họ và tên ứng sinh</label>
+          <input id="qStudent" type="text" required placeholder="VD: Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label for="qGroup">Nhóm / Lớp</label>
+          <input id="qGroup" type="text" required placeholder="VD: Nhóm 1 - Dự tu Năm 1" />
+        </div>
+        <div class="form-group">
+          <label for="qContent">Nội dung câu hỏi hoặc ý kiến chia sẻ</label>
+          <textarea id="qContent" rows="4" required placeholder="Nhập suy tư hoặc câu hỏi cần giải đáp trên lớp..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Gửi câu hỏi</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/slides-catalog.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

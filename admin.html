@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị Hệ thống Dự Tu Năm 1 — Admin Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar" style="background:var(--navy-dark);">
+    <div class="topbar-inner">
+      <a href="admin.html" class="brand">
+        <span class="brand-badge">A</span>
+        <span>Dự Tu Năm 1 <small style="font-weight:500;opacity:0.8;">Ban Giảng Huấn</small></span>
+      </a>
+
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <a id="studentPortalBtn" href="index.html" target="_blank" class="btn btn-ghost" style="display:none;">Mở trang Học viên ↗</a>
+        <button id="logoutBtn" class="btn btn-primary" type="button" style="display:none;">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Màn hình đăng nhập riêng (không lộ gợi ý mật khẩu) -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <span style="display:inline-block;background:var(--gold-soft);color:var(--gold);font-size:0.78rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px;">
+        CỔNG QUẢN TRỊ NỘI BỘ
+      </span>
+      <h2 style="margin-bottom:6px;color:var(--navy);">Đăng nhập Quản trị viên</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:18px;">
+        Khu vực dành riêng cho Ban Mục Vụ &amp; Giảng huấn Lớp Dự Tu Năm 1.
+      </p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="adminUser">Tên đăng nhập</label>
+          <input id="adminUser" type="text" placeholder="Nhập tài khoản quản trị" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Mật khẩu</label>
+          <input id="adminPass" type="password" placeholder="Nhập mật khẩu" required />
+        </div>
+        <button class="btn btn-navy" style="width:100%;" type="submit">Đăng nhập</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard quản trị -->
+  <main id="dashboardView" class="container" style="display:none;">
+    <section class="kpi-grid">
+      <div class="kpi-box accent">
+        <span>Đề tài đang hiển thị</span>
+        <strong id="kpiTopics">0 / 9</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Tổng số Slide động</span>
+        <strong id="kpiSlides">0</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Câu hỏi thảo luận</span>
+        <strong id="kpiQuestions">0</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Câu hỏi chờ giải đáp</span>
+        <strong id="kpiPendingQ">0</strong>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="cat-pills">
+        <button class="pill active" data-tab="topics" type="button">Quản lý 9 Chủ đề &amp; Link Slide</button>
+        <button class="pill" data-tab="questions" type="button">Câu hỏi Thảo luận Học viên</button>
+      </div>
+      <div>
+        <button id="resetDemoBtn" class="btn btn-outline" type="button">Khôi phục mặc định</button>
+      </div>
+    </div>
+
+    <section id="tabTopics" class="admin-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tên Đề tài &amp; Mô tả</th>
+              <th>Nhóm chủ đề</th>
+              <th>Số Slide</th>
+              <th>Trạng thái</th>
+              <th>Link &amp; Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adminTopicsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabQuestions" class="admin-panel" style="display:none;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Ứng sinh &amp; Nhóm</th>
+              <th>Đề tài</th>
+              <th>Nội dung câu hỏi</th>
+              <th>Trạng thái xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="adminQuestionsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal sửa Đề tài -->
+  <div id="editTopicModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="editTopicTitle">Chỉnh sửa Đề tài</h3>
+        <button id="closeEditTopicBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <form id="editTopicForm">
+        <input id="editTopicNum" type="hidden" />
+        <div class="form-group">
+          <label for="etTitle">Tiêu đề Đề tài</label>
+          <input id="etTitle" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="etCat">Nhóm chủ đề</label>
+          <select id="etCat">
+            <option value="Đời sống Cầu nguyện">Đời sống Cầu nguyện</option>
+            <option value="Biện phân Ơn gọi">Biện phân Ơn gọi</option>
+            <option value="Ơn gọi Kinh Thánh">Ơn gọi Kinh Thánh</option>
+            <option value="Gương Thánh nhân">Gương Thánh nhân</option>
+            <option value="Phân định & Điều kiện">Phân định &amp; Điều kiện</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="etSubtitle">Mô tả tóm tắt</label>
+          <textarea id="etSubtitle" rows="3" required></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Lưu thay đổi</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/slides-catalog.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
