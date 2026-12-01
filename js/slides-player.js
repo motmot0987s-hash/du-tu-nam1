@@ -44,7 +44,7 @@ function buildThumbnails() {
     .map(
       (s) => `
       <div class="thumb-item" data-slide="${s.index}" onclick="showSlide(${s.index})">
-        <img src="${s.img}" alt="Slide ${s.index}" loading="lazy" />
+        <img src="${withAssetVer(s.img)}" alt="Slide ${s.index}" loading="lazy" />
         <span class="thumb-num">${s.index}</span>
       </div>`
     )
@@ -104,7 +104,7 @@ function showSlide(num, updateHash = true) {
 
   img.classList.add("transitioning");
   setTimeout(() => {
-    img.src = slide.img;
+    img.src = withAssetVer(slide.img);
     img.alt = `Đề tài ${currentTopic.num} - Slide ${slide.index}: ${slide.title}`;
     img.classList.remove("transitioning");
   }, 120);
