@@ -105,7 +105,7 @@ function renderTopics() {
 
   grid.innerHTML = list
     .map((t) => {
-      const thumbImg = t.slides && t.slides[0] ? t.slides[0].img : `assets/slides/${t.slug}/Slide1.PNG`;
+      const thumbImg = `assets/illustrations/topic_${t.num}.png`;
       return `
       <article class="topic-card">
         <a href="slides.html?topic=${t.num}" class="topic-preview" title="Mở slide động Đề tài ${t.num}">
