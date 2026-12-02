@@ -171,27 +171,26 @@ function renderTopics() {
   document.getElementById("resultCount").textContent = `Hiển thị ${list.length} đề tài (${totalSlides} slides)`;
 
   if (list.length === 0) {
-    if (activeYear === 3 && !searchQuery) {
-      grid.innerHTML = `<div class="admin-panel" style="grid-column:1/-1;text-align:left;padding:24px;">
-        <span class="orient-badge" style="background:var(--teal-soft);color:var(--teal);margin-bottom:10px;">LỚP DỰ TU NĂM THỨ BA</span>
-        <h3 style="color:var(--navy);margin-bottom:8px;">Chưa có file tài liệu gốc riêng của Lớp Dự Tu Năm 3</h3>
-        <p style="color:var(--muted);margin-bottom:14px;">
-          Hiện bộ đề tài Năm 1 (180 slides) và Năm 2 (180 slides) đã hoàn chỉnh. Với Năm 3, ứng sinh có thể học trước <strong>Đề tài 9 (Bài chung cả 3 lớp I, II &amp; III)</strong> và theo dõi <strong>Lộ trình Định hướng Năm 3</strong> bên dưới; Quản trị viên cũng có thể tự thêm bài Năm 3 bất cứ lúc nào trong cổng Admin.
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="slides.html?id=Y2-DT09" class="btn btn-primary">▶ Mở Bài chung 3 Lớp (Đề tài 9)</a>
-          <a href="#orientationSection" class="btn btn-outline">Xem Định hướng Năm 3 ↓</a>
-        </div>
-      </div>`;
-      return;
-    }
     grid.innerHTML = `<div class="admin-panel" style="grid-column:1/-1;text-align:center;">
       <p>Không tìm thấy đề tài phù hợp với từ khóa "<strong>${escapeHTML(searchQuery)}</strong>".</p>
     </div>`;
     return;
   }
 
-  grid.innerHTML = list
+  const year3Notice =
+    activeYear === 3 && !searchQuery
+      ? `<div class="admin-panel" style="grid-column:1/-1;text-align:left;padding:18px 20px;margin-bottom:4px;border-left:5px solid var(--teal);">
+          <span class="orient-badge" style="background:var(--teal-soft);color:var(--teal);margin-bottom:8px;">THÔNG TIN LỚP DỰ TU NĂM THỨ BA</span>
+          <h3 style="color:var(--navy);margin-bottom:6px;font-size:1.05rem;">Đã có Bài chung cả 3 lớp I, II &amp; III (20 slides) bên dưới</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0;">
+            Các đề tài riêng của Lớp Năm 3 chưa thể tự động biên soạn vì trong <code>Downloads</code> chưa có file tài liệu gốc của Năm 3 (link Drive trước đó bị rút gọn dấu <code>...</code>). Khi có file Năm 3 hoặc thêm bài trong Admin, danh sách sẽ hiển thị đầy đủ tại đây.
+          </p>
+        </div>`
+      : "";
+
+  grid.innerHTML =
+    year3Notice +
+    list
     .map((t) => {
       const y = t.year || 1;
       const slideCount = t.slides?.length || t.slideCount || 0;

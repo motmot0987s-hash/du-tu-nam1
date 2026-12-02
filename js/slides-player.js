@@ -17,8 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!currentTopic) {
     currentTopic = topics.find((t) => (t.year || 1) === yearParam && t.num === topicParam);
   }
+  if (!currentTopic && params.has("year")) {
+    currentTopic = topics.find((t) => (t.year || 1) === yearParam);
+  }
   if (!currentTopic) {
     currentTopic = topics[0];
+    if (idParam || (params.has("year") && (currentTopic.year || 1) !== yearParam)) {
+      setTimeout(() => showToast("Chưa có bài riêng tương ứng, đang mở bài mặc định."), 200);
+    }
   }
 
   buildTopicBar(topics);

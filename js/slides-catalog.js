@@ -2446,5 +2446,141 @@ const DEFAULT_TOPICS_CATALOG = [
         "notes": "Tổng kết khép lại trọn vẹn Đề tài 9 và toàn bộ chương trình Dự Tu Năm 2."
       }
     ]
+  },
+  {
+    "id": "Y3-DT09",
+    "year": 3,
+    "num": 9,
+    "slug": "nam3-de-tai-9",
+    "title": "Dấu chỉ & Điều kiện Ơn gọi Tu trì (Bài chung Lớp I, II & III)",
+    "category": "Phân định & Điều kiện",
+    "accent": "teal",
+    "subtitle": "Bài chung cả 3 lớp Dự tu I, II & III (Giáo luật 241,1 & 4 nhân đức trụ cột) trong thời gian chờ nạp các đề tài riêng của Lớp Năm 3.",
+    "thumb": "assets/illustrations/y2_topic_9.jpg",
+    "slideCount": 20,
+    "pptxFile": "pptx/Nam2_DeTai_09_nam2-de-tai-9.pptx",
+    "visible": true,
+    "slides": [
+      {
+        "index": 1,
+        "img": "assets/slides/nam2-de-tai-9/Slide1.PNG",
+        "title": "Trang bìa — Dấu chỉ & Điều kiện Ơn gọi Tu trì (Năm 2 — Bài chung)",
+        "notes": "Đề tài 9 là bài chung cả 3 lớp I, II & III — biên soạn riêng theo góc nhìn tổng hợp của Lớp Dự Tu Năm 2."
+      },
+      {
+        "index": 2,
+        "img": "assets/slides/nam2-de-tai-9/Slide2.PNG",
+        "title": "Bố cục Đề tài 9 (Năm 2): Tổng hợp Ơn gọi Tu trì",
+        "notes": "Cấu trúc bài chung dưới góc nhìn ứng sinh Năm 2."
+      },
+      {
+        "index": 3,
+        "img": "assets/slides/nam2-de-tai-9/Slide3.PNG",
+        "title": "Giáo luật Khoản 241, Triệt 1 — Chuẩn mực thâu nhận Chủng sinh",
+        "notes": "Trích nguyên văn Giáo luật 241,1 từ trang 43–44 tài liệu Năm 2."
+      },
+      {
+        "index": 4,
+        "img": "assets/slides/nam2-de-tai-9/Slide4.PNG",
+        "title": "Tứ trụ Nhân đức điều chỉnh hành vi theo Lý trí và Đức tin",
+        "notes": "Liên kết chặt chẽ 4 nhân đức trụ cột với các Đề tài 4, 5, 6, 7 của Năm 2."
+      },
+      {
+        "index": 5,
+        "img": "assets/slides/nam2-de-tai-9/Slide5.PNG",
+        "title": "Chất bổ dưỡng Cầu nguyện (Đề tài 1–2) & Trí tuệ Khiêm tốn (Đề tài 4)",
+        "notes": "Kết nối mục 2 & 3 trang 45 với chuỗi bài Năm 2."
+      },
+      {
+        "index": 6,
+        "img": "assets/slides/nam2-de-tai-9/Slide6.PNG",
+        "title": "Thể xác khỏe mạnh & Tâm lý quân bình tránh hai thái cực",
+        "notes": "Giữ trọn hình ảnh đặc sắc 'sống với gió với trăng', 'yểu điệu/ương ngạnh' trang 45–46."
+      },
+      {
+        "index": 7,
+        "img": "assets/slides/nam2-de-tai-9/Slide7.PNG",
+        "title": "Động cơ trong sáng & Bốn trụ cột sống Phúc Âm trong Cộng đoàn",
+        "notes": "Trình bày mục 6 & 7 trang 46 tài liệu Năm 2."
+      },
+      {
+        "index": 8,
+        "img": "assets/slides/nam2-de-tai-9/Slide8.PNG",
+        "title": "Phân biệt “THÍCH & HỢP” và Đọc lại thế giá đạo đức Gia đình",
+        "notes": "Phân tích sâu hai yếu tố (a) & (b) trang 46–47."
+      },
+      {
+        "index": 9,
+        "img": "assets/slides/nam2-de-tai-9/Slide9.PNG",
+        "title": "Cách 8 Đề tài Năm 2 hội tụ vào chuẩn mực Giáo luật 241,1",
+        "notes": "Điểm nhấn riêng cực hay dành cho Lớp Dự Tu Năm 2 khi học bài chung Đề tài 9!"
+      },
+      {
+        "index": 10,
+        "img": "assets/slides/nam2-de-tai-9/Slide10.PNG",
+        "title": "Ba bước chuyển biến cần có trước khi bước sang Năm Thứ Ba",
+        "notes": "Định hướng chuyển tiếp từ Năm 2 sang Năm 3."
+      },
+      {
+        "index": 11,
+        "img": "assets/slides/nam2-de-tai-9/Slide11.PNG",
+        "title": "Kết nối “Ơn gọi – Hồng ân và Chọn lựa” (Lm. Phêrô Nguyễn Văn Hương)",
+        "notes": "Nhắc lại bài viết tham khảo ngày 19/4/2013 ghi cuối trang 47 tài liệu."
+      },
+      {
+        "index": 12,
+        "img": "assets/slides/nam2-de-tai-9/Slide12.PNG",
+        "title": "Vai trò riêng của Lớp Dự Tu Năm 2 trong buổi sinh hoạt chung",
+        "notes": "Gợi mở vai trò cầu nối của Lớp Năm 2 trong bài chung 3 lớp."
+      },
+      {
+        "index": 13,
+        "img": "assets/slides/nam2-de-tai-9/Slide13.PNG",
+        "title": "Hai trọng tâm cần bàn sâu trong nhóm 30 phút hôm nay",
+        "notes": "Đệm vào phần thảo luận 2 câu hỏi của Đề tài 9 Năm 2."
+      },
+      {
+        "index": 14,
+        "img": "assets/slides/nam2-de-tai-9/Slide14.PNG",
+        "title": "Nét đặc thù của ơn gọi Linh mục Triều cần sự “Thích & Hợp”",
+        "notes": "Làm rõ cụm từ 'đời sống ơn gọi linh mục triều' ngay trong Câu 3 PDF."
+      },
+      {
+        "index": 15,
+        "img": "assets/slides/nam2-de-tai-9/Slide15.PNG",
+        "title": "Câu hỏi thảo luận nhóm — Đề tài 9 (Năm 2 — Bài chung)",
+        "notes": "Hai câu hỏi thảo luận nguyên văn cuối trang 47 tài liệu Năm 2."
+      },
+      {
+        "index": 16,
+        "img": "assets/slides/nam2-de-tai-9/Slide16.PNG",
+        "title": "Gợi ý trả lời Câu 1: Nhân đức quan trọng nhất đối với Linh mục",
+        "notes": "Gợi ý trả lời Câu 1 Đề tài 9 Năm 2."
+      },
+      {
+        "index": 17,
+        "img": "assets/slides/nam2-de-tai-9/Slide17.PNG",
+        "title": "Gợi ý trả lời Câu 2: Tự lượng giá “THÍCH & HỢP” với Linh mục Triều",
+        "notes": "Gợi ý trả lời Câu 2 Đề tài 9 Năm 2."
+      },
+      {
+        "index": 18,
+        "img": "assets/slides/nam2-de-tai-9/Slide18.PNG",
+        "title": "Phiếu kiểm tra 7 Điều kiện Giáo luật 241,1 chuẩn bị bước lên Năm 3",
+        "notes": "Công cụ chuyển giao xuất sắc từ Năm 2 sang Năm 3."
+      },
+      {
+        "index": 19,
+        "img": "assets/slides/nam2-de-tai-9/Slide19.PNG",
+        "title": "Cùng nhau xây dựng gia đình Dự tu Giáo phận Vinh vững mạnh",
+        "notes": "Kết nối tình huynh đệ liên lớp trước trang Tổng kết cuối cùng."
+      },
+      {
+        "index": 20,
+        "img": "assets/slides/nam2-de-tai-9/Slide20.PNG",
+        "title": "Tổng kết Đề tài 9 & Trọn bộ Dự Tu Năm 2",
+        "notes": "Tổng kết khép lại trọn vẹn Đề tài 9 và toàn bộ chương trình Dự Tu Năm 2."
+      }
+    ]
   }
 ];

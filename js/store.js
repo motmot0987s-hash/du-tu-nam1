@@ -1,7 +1,7 @@
 // Kho dữ liệu dùng chung cho Hệ thống Học tập 3 Năm Dự Tu (Trang Tổng hợp, Slide Động & Admin CMS)
 
-const DUTU_CATALOG_VERSION = "2026.12.02-v4-3years";
-const DUTU_ASSET_VER = "20261202v4";
+const DUTU_CATALOG_VERSION = "2026.12.02-v5-year3fix";
+const DUTU_ASSET_VER = "20261202v5";
 
 const DUTU_KEYS = {
   TOPICS: "dutu_topics_v1",
@@ -102,10 +102,10 @@ const DEFAULT_REFERENCES = [
     group: "Bộ Đề tài 3 Lớp",
     title: "Đề tài học hỏi Lớp Dự Tu Năm Thứ Ba",
     author: "Ban Mục vụ Ơn gọi GP. Vinh",
-    desc: "Tài liệu dành cho Lớp Dự Tu Năm 3. Quản trị viên có thể dán link Google Drive đầy đủ hoặc thêm bài trực tiếp trong Admin.",
-    url: "",
-    linkLabel: "Chờ cập nhật link Drive",
-    isInternal: false
+    desc: "Hiện đã có Bài chung 3 lớp I–II–III (20 slides). Để soạn các đề tài riêng Năm 3, hãy tải file Năm 3 hoặc gắn link Drive đầy đủ trong Admin.",
+    url: "#topicsSection?year=3",
+    linkLabel: "Xem phần Lớp Năm 3",
+    isInternal: true
   },
   {
     id: "REF-04",
@@ -278,6 +278,8 @@ const DuTuStore = {
         visible: Object.prototype.hasOwnProperty.call(prevVisible, t.id) ? prevVisible[t.id] : t.visible
       }));
       localStorage.setItem(DUTU_KEYS.TOPICS, JSON.stringify(fresh));
+      localStorage.setItem(DUTU_KEYS.ORIENTATION, JSON.stringify(DEFAULT_ORIENTATION));
+      localStorage.setItem(DUTU_KEYS.REFERENCES, JSON.stringify(DEFAULT_REFERENCES));
       localStorage.setItem(DUTU_KEYS.VERSION, DUTU_CATALOG_VERSION);
     }
     if (!localStorage.getItem(DUTU_KEYS.QUESTIONS)) {
