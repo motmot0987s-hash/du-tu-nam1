@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản trị Hệ thống Dự Tu Năm 1 — Admin Portal</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Quản trị Hệ thống Dự Tu 3 Năm — Admin CMS</title>
+  <link rel="stylesheet" href="css/style.css?v=20261202v4" />
 </head>
 <body>
   <header class="topbar" style="background:var(--navy-dark);">
     <div class="topbar-inner">
       <a href="admin.html" class="brand">
         <span class="brand-badge">A</span>
-        <span>Dự Tu Năm 1 <small style="font-weight:500;opacity:0.8;">Ban Giảng Huấn</small></span>
+        <span>Dự Tu 3 Năm <small style="font-weight:500;opacity:0.8;">Admin CMS</small></span>
       </a>
 
       <div style="margin-left:auto;display:flex;gap:8px;">
-        <a id="studentPortalBtn" href="index.html" target="_blank" class="btn btn-ghost" style="display:none;">Mở trang Học viên ↗</a>
+        <a id="studentPortalBtn" href="index.html" target="_blank" class="btn btn-ghost" style="display:none;">Mở Trang Chủ 3 Năm ↗</a>
         <button id="logoutBtn" class="btn btn-primary" type="button" style="display:none;">Đăng xuất</button>
       </div>
     </div>
@@ -29,7 +29,7 @@
       </span>
       <h2 style="margin-bottom:6px;color:var(--navy);">Đăng nhập Quản trị viên</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-bottom:18px;">
-        Khu vực dành riêng cho Ban Mục Vụ &amp; Giảng huấn Lớp Dự Tu Năm 1.
+        Quản lý toàn bộ Đề tài &amp; Slide (Năm 1–2–3), Định hướng 3 năm, Sách tham khảo và Thông báo.
       </p>
 
       <form id="loginForm" autocomplete="off">
@@ -46,20 +46,20 @@
     </div>
   </section>
 
-  <!-- Dashboard quản trị -->
+  <!-- Dashboard quản trị toàn hệ thống -->
   <main id="dashboardView" class="container" style="display:none;">
     <section class="kpi-grid">
       <div class="kpi-box accent">
-        <span>Đề tài đang hiển thị</span>
-        <strong id="kpiTopics">0 / 9</strong>
+        <span>Đề tài (Năm 1–2–3)</span>
+        <strong id="kpiTopics">0 / 0</strong>
       </div>
       <div class="kpi-box">
         <span>Tổng số Slide động</span>
         <strong id="kpiSlides">0</strong>
       </div>
       <div class="kpi-box">
-        <span>Câu hỏi thảo luận</span>
-        <strong id="kpiQuestions">0</strong>
+        <span>Sách &amp; Văn kiện</span>
+        <strong id="kpiRefs">0</strong>
       </div>
       <div class="kpi-box">
         <span>Câu hỏi chờ giải đáp</span>
@@ -68,26 +68,36 @@
     </section>
 
     <div class="toolbar">
-      <div class="cat-pills">
-        <button class="pill active" data-tab="topics" type="button">Quản lý 9 Chủ đề &amp; Link Slide</button>
-        <button class="pill" data-tab="questions" type="button">Câu hỏi Thảo luận Học viên</button>
-      </div>
-      <div>
-        <button id="resetDemoBtn" class="btn btn-outline" type="button">Khôi phục mặc định</button>
+      <div class="cat-pills" id="adminMainTabs">
+        <button class="pill active" data-tab="topics" type="button">1. Đề tài &amp; Slide (3 Năm)</button>
+        <button class="pill" data-tab="orientation" type="button">2. Định hướng 3 Năm</button>
+        <button class="pill" data-tab="references" type="button">3. Sách Tham khảo</button>
+        <button class="pill" data-tab="site" type="button">4. Trang chủ &amp; Thông báo</button>
+        <button class="pill" data-tab="questions" type="button">5. Hỏi đáp &amp; Sao lưu</button>
       </div>
     </div>
 
+    <!-- TAB 1: QUẢN LÝ ĐỀ TÀI & SLIDE -->
     <section id="tabTopics" class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div class="cat-pills" id="adminYearFilter">
+          <button class="pill active" data-ayear="all" type="button">Tất cả 3 Năm</button>
+          <button class="pill" data-ayear="1" type="button">Năm 1</button>
+          <button class="pill" data-ayear="2" type="button">Năm 2</button>
+          <button class="pill" data-ayear="3" type="button">Năm 3</button>
+        </div>
+        <button id="addTopicBtn" class="btn btn-primary" type="button">+ Thêm Đề tài mới (Năm 1–3)</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Mã</th>
+              <th>Mã / Năm</th>
               <th>Tên Đề tài &amp; Mô tả</th>
               <th>Nhóm chủ đề</th>
               <th>Số Slide</th>
               <th>Trạng thái</th>
-              <th>Link &amp; Thao tác</th>
+              <th>Quản lý &amp; Link</th>
             </tr>
           </thead>
           <tbody id="adminTopicsTbody"></tbody>
@@ -95,16 +105,84 @@
       </div>
     </section>
 
+    <!-- TAB 2: ĐỊNH HƯỚNG 3 NĂM -->
+    <section id="tabOrientation" class="admin-panel" style="display:none;">
+      <h3 style="color:var(--navy);margin-bottom:6px;">Chỉnh sửa Lộ trình Định hướng 3 Năm Dự Tu</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:16px;">Mỗi dòng trong ô "Các điểm rèn luyện" sẽ hiển thị thành một gạch đầu dòng trên Trang chủ.</p>
+      <div id="adminOrientationForms"></div>
+    </section>
+
+    <!-- TAB 3: SÁCH & TÀI LIỆU THAM KHẢO -->
+    <section id="tabReferences" class="admin-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <h3 style="color:var(--navy);">Quản lý Sách đọc, Văn kiện &amp; Link Google Drive</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">Bấm "Sửa" để dán link Google Drive đầy đủ cho 6 đầu sách hoặc tài liệu Năm 3.</p>
+        </div>
+        <button id="addRefBtn" class="btn btn-primary" type="button">+ Thêm Tài liệu mới</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm</th>
+              <th>Tên Sách / Tài liệu &amp; Tác giả</th>
+              <th>Đường dẫn (URL)</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adminRefsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRANG CHỦ & THÔNG BÁO -->
+    <section id="tabSite" class="admin-panel" style="display:none;">
+      <h3 style="color:var(--navy);margin-bottom:12px;">Chỉnh sửa Tiêu đề Trang chủ &amp; Thông báo Ban Mục vụ</h3>
+      <form id="siteConfigForm">
+        <div class="form-group">
+          <label for="scPortalTitle">Tiêu đề chính Trang chủ</label>
+          <input id="scPortalTitle" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="scHeroLead">Đoạn giới thiệu Banner đầu trang</label>
+          <textarea id="scHeroLead" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="scNoticeAuthor">Người ký Thông báo</label>
+          <input id="scNoticeAuthor" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="scNoticeText">Nội dung Thông báo Ban Mục vụ Ơn gọi</label>
+          <textarea id="scNoticeText" rows="4" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Lưu cài đặt Trang chủ</button>
+      </form>
+    </section>
+
+    <!-- TAB 5: CÂU HỎI HỌC VIÊN & SAO LƯU -->
     <section id="tabQuestions" class="admin-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <h3 style="color:var(--navy);">Câu hỏi Thảo luận &amp; Sao lưu dữ liệu</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="exportJsonBtn" class="btn btn-navy btn-sm" type="button">⬇ Xuất JSON sao lưu</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            ⬆ Nhập JSON khôi phục
+            <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+          </label>
+          <button id="resetDemoBtn" class="btn btn-outline btn-sm" type="button">↺ Khôi phục mặc định</button>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Mã</th>
               <th>Ứng sinh &amp; Nhóm</th>
-              <th>Đề tài</th>
+              <th>Năm / Đề tài</th>
               <th>Nội dung câu hỏi</th>
-              <th>Trạng thái xử lý</th>
+              <th>Trạng thái &amp; Xóa</th>
             </tr>
           </thead>
           <tbody id="adminQuestionsTbody"></tbody>
@@ -113,7 +191,7 @@
     </section>
   </main>
 
-  <!-- Modal sửa Đề tài -->
+  <!-- Modal Thêm / Sửa Đề tài -->
   <div id="editTopicModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -121,33 +199,122 @@
         <button id="closeEditTopicBtn" class="close-btn" type="button">✕</button>
       </div>
       <form id="editTopicForm">
-        <input id="editTopicNum" type="hidden" />
+        <input id="editTopicMode" type="hidden" value="edit" />
+        <input id="editTopicOrigId" type="hidden" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="etYear">Lớp / Năm Dự Tu</label>
+            <select id="etYear">
+              <option value="1">Năm 1</option>
+              <option value="2">Năm 2</option>
+              <option value="3">Năm 3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="etNum">Số Đề tài</label>
+            <input id="etNum" type="number" min="1" max="99" required />
+          </div>
+        </div>
         <div class="form-group">
           <label for="etTitle">Tiêu đề Đề tài</label>
           <input id="etTitle" type="text" required />
         </div>
         <div class="form-group">
           <label for="etCat">Nhóm chủ đề</label>
-          <select id="etCat">
-            <option value="Đời sống Cầu nguyện">Đời sống Cầu nguyện</option>
-            <option value="Biện phân Ơn gọi">Biện phân Ơn gọi</option>
-            <option value="Ơn gọi Kinh Thánh">Ơn gọi Kinh Thánh</option>
-            <option value="Gương Thánh nhân">Gương Thánh nhân</option>
-            <option value="Phân định & Điều kiện">Phân định &amp; Điều kiện</option>
-          </select>
+          <input id="etCat" type="text" list="catSuggestions" required />
+          <datalist id="catSuggestions">
+            <option value="Đời sống Cầu nguyện"></option>
+            <option value="Lời Chúa & Cầu nguyện"></option>
+            <option value="Biện phân Ơn gọi"></option>
+            <option value="Ơn gọi Kinh Thánh"></option>
+            <option value="Gương Thánh nhân"></option>
+            <option value="Nhân bản & Tâm lý"></option>
+            <option value="Phục vụ & Cộng đoàn"></option>
+            <option value="Tâm lý & Độc thân Thánh hiến"></option>
+            <option value="Phân định & Điều kiện"></option>
+          </datalist>
         </div>
         <div class="form-group">
           <label for="etSubtitle">Mô tả tóm tắt</label>
           <textarea id="etSubtitle" rows="3" required></textarea>
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Lưu thay đổi</button>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="etThumb">Ảnh đại diện (URL / đường dẫn)</label>
+            <input id="etThumb" type="text" placeholder="assets/illustrations/topic_1.png" />
+          </div>
+          <div class="form-group">
+            <label for="etPptx">Link tải PowerPoint (.pptx)</label>
+            <input id="etPptx" type="text" placeholder="Để trống nếu chưa có" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Lưu Đề tài</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Quản lý chi tiết các Slide trong 1 Đề tài -->
+  <div id="manageSlidesModal" class="modal-backdrop">
+    <div class="modal" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="manageSlidesHeading">Quản lý Slide trong Đề tài</h3>
+        <button id="closeSlidesModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="slidesListEditor" style="max-height:52vh;overflow-y:auto;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+        <button id="addSlideRowBtn" class="btn btn-outline btn-sm" type="button">+ Thêm 1 Slide mới</button>
+        <button id="saveSlidesEditorBtn" class="btn btn-primary" type="button">Lưu toàn bộ Slide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Sách Tham khảo -->
+  <div id="editRefModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="editRefHeading">Chỉnh sửa Sách / Tài liệu Tham khảo</h3>
+        <button id="closeRefModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <form id="editRefForm">
+        <input id="erId" type="hidden" />
+        <div class="form-group">
+          <label for="erGroup">Nhóm tài liệu</label>
+          <select id="erGroup">
+            <option value="Sách Tham khảo">Sách Tham khảo</option>
+            <option value="Văn kiện & Kinh Thánh">Văn kiện &amp; Kinh Thánh</option>
+            <option value="Bộ Đề tài 3 Lớp">Bộ Đề tài 3 Lớp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="erTitle">Tiêu đề Sách / Văn kiện</label>
+          <input id="erTitle" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="erAuthor">Tác giả / Nguồn</label>
+          <input id="erAuthor" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="erDesc">Mô tả ngắn</label>
+          <textarea id="erDesc" rows="2" required></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="erUrl">Link Google Drive / Website đầy đủ</label>
+            <input id="erUrl" type="text" placeholder="https://drive.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="erLabel">Chữ hiển thị trên nút</label>
+            <input id="erLabel" type="text" placeholder="Đọc sách ↗" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Lưu Tài liệu</button>
       </form>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="js/slides-catalog.js?v=20261202v3"></script>
-  <script src="js/store.js?v=20261202v3"></script>
-  <script src="js/admin.js?v=20261202v3"></script>
+  <script src="js/slides-catalog.js?v=20261202v4"></script>
+  <script src="js/store.js?v=20261202v4"></script>
+  <script src="js/admin.js?v=20261202v4"></script>
 </body>
 </html>

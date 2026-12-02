@@ -6,10 +6,20 @@ let autoTimer = null;
 document.addEventListener("DOMContentLoaded", () => {
   DuTuStore.init();
   const params = new URLSearchParams(window.location.search);
+  const idParam = params.get("id");
+  const yearParam = Number(params.get("year")) || 1;
   const topicParam = Number(params.get("topic")) || 1;
 
   const topics = DuTuStore.getTopics();
-  currentTopic = topics.find((t) => t.num === topicParam) || topics[0];
+  if (idParam) {
+    currentTopic = topics.find((t) => t.id === idParam);
+  }
+  if (!currentTopic) {
+    currentTopic = topics.find((t) => (t.year || 1) === yearParam && t.num === topicParam);
+  }
+  if (!currentTopic) {
+    currentTopic = topics[0];
+  }
 
   buildTopicBar(topics);
   renderCurrentTopicHeader();
@@ -23,19 +33,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function buildTopicBar(topics) {
   const bar = document.getElementById("topicBar");
-  bar.innerHTML = topics
-    .map(
-      (t) =>
-        `<a class="topic-pill ${t.num === currentTopic.num ? "active" : ""}" href="slides.html?topic=${t.num}">Đề tài ${t.num}</a>`
-    )
+  const activeYear = currentTopic.year || 1;
+  const sameYearTopics = topics.filter((t) => (t.year || 1) === activeYear && t.visible !== false);
+
+  const yearsAvail = Array.from(new Set(topics.filter((t) => t.visible !== false).map((t) => t.year || 1))).sort();
+  const yearSwitcher = yearsAvail
+    .map((y) => {
+      const firstOfYear = topics.find((t) => (t.year || 1) === y && t.visible !== false);
+      const href = firstOfYear ? (y === 1 && String(firstOfYear.id).startsWith("DT") ? `slides.html?topic=${firstOfYear.num}` : `slides.html?id=${encodeURIComponent(firstOfYear.id)}`) : "#";
+      return `<a class="topic-pill ${y === activeYear ? "active" : ""}" style="${y === activeYear ? "" : "border-style:dashed;"}" href="${href}">Lớp Năm ${y}</a>`;
+    })
     .join("");
+
+  const topicPills = sameYearTopics
+    .map((t) => {
+      const href = activeYear === 1 && String(t.id).startsWith("DT") ? `slides.html?topic=${t.num}` : `slides.html?id=${encodeURIComponent(t.id)}`;
+      return `<a class="topic-pill ${t.id === currentTopic.id ? "active" : ""}" href="${href}">Đề tài ${t.num}</a>`;
+    })
+    .join("");
+
+  bar.innerHTML = yearSwitcher + `<span style="color:#475569;padding:0 4px;">|</span>` + topicPills;
 }
 
 function renderCurrentTopicHeader() {
-  document.title = `Đề tài ${currentTopic.num}: ${currentTopic.title}`;
-  document.getElementById("topicHeading").textContent = `Đề tài ${currentTopic.num}: ${currentTopic.title}`;
+  const y = currentTopic.year || 1;
+  document.title = `[Năm ${y}] Đề tài ${currentTopic.num}: ${currentTopic.title}`;
+  document.getElementById("topicHeading").textContent = `Năm ${y} • Đề tài ${currentTopic.num}: ${currentTopic.title}`;
   const dlBtn = document.getElementById("downloadPptxBtn");
-  dlBtn.href = currentTopic.pptxFile;
+  if (currentTopic.pptxFile) {
+    dlBtn.href = currentTopic.pptxFile;
+    dlBtn.style.display = "inline-flex";
+  } else {
+    dlBtn.style.display = "none";
+  }
 }
 
 function buildThumbnails() {
@@ -44,7 +74,7 @@ function buildThumbnails() {
     .map(
       (s) => `
       <div class="thumb-item" data-slide="${s.index}" onclick="showSlide(${s.index})">
-        <img src="${withAssetVer(s.img)}" alt="Slide ${s.index}" loading="lazy" />
+        <img src="${escapeHTML(withAssetVer(s.img))}" alt="Slide ${s.index}" loading="lazy" />
         <span class="thumb-num">${s.index}</span>
       </div>`
     )
@@ -69,7 +99,7 @@ function bindEvents() {
   document.getElementById("copyLinkBtn").addEventListener("click", () => {
     const url = window.location.href;
     navigator.clipboard?.writeText(url).then(
-      () => showToast(`Đã copy link Đề tài ${currentTopic.num} (Slide ${activeSlideNum})!`),
+      () => showToast(`Đã copy link Năm ${currentTopic.year || 1} - Đề tài ${currentTopic.num} (Slide ${activeSlideNum})!`),
       () => showToast(url)
     );
   });
@@ -95,6 +125,7 @@ function bindEvents() {
 
 function showSlide(num, updateHash = true) {
   const total = currentTopic.slides.length;
+  if (total === 0) return;
   if (num < 1) num = total;
   if (num > total) num = 1;
   activeSlideNum = num;
@@ -105,16 +136,20 @@ function showSlide(num, updateHash = true) {
   img.classList.add("transitioning");
   setTimeout(() => {
     img.src = withAssetVer(slide.img);
-    img.alt = `Đề tài ${currentTopic.num} - Slide ${slide.index}: ${slide.title}`;
+    img.alt = `Năm ${currentTopic.year || 1} - Đề tài ${currentTopic.num} - Slide ${slide.index}: ${slide.title}`;
     img.classList.remove("transitioning");
   }, 120);
 
   document.getElementById("slideCounter").textContent = `Slide ${slide.index} / ${total}`;
   document.getElementById("slideTitleText").textContent = slide.title;
-  document.getElementById("notesText").textContent = slide.notes || "Thảo luận và suy niệm thêm theo tài liệu Dự tu Năm 1.";
+  document.getElementById("notesText").textContent = slide.notes || "Thảo luận và suy niệm thêm theo tài liệu Dự tu.";
 
   if (updateHash) {
-    history.replaceState(null, "", `?topic=${currentTopic.num}#slide=${num}`);
+    const y = currentTopic.year || 1;
+    const baseQuery = y === 1 && String(currentTopic.id).startsWith("DT")
+      ? `?topic=${currentTopic.num}`
+      : `?id=${encodeURIComponent(currentTopic.id)}`;
+    history.replaceState(null, "", `${baseQuery}#slide=${num}`);
   }
 
   document.querySelectorAll(".thumb-item").forEach((el) => {
@@ -140,33 +175,34 @@ function toggleAutoPlay() {
   }
 }
 
-function resetProgressBar() {
-  const fill = document.getElementById("progressFill");
-  fill.style.transition = "none";
-  fill.style.width = "0%";
-}
-
 function restartAutoProgress() {
   clearTimeout(autoTimer);
   const ms = Number(document.getElementById("intervalSelect").value) || 6000;
   const fill = document.getElementById("progressFill");
-  resetProgressBar();
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fill.style.transition = `width ${ms}ms linear`;
-      fill.style.width = "100%";
-    });
-  });
+  fill.style.transition = "none";
+  fill.style.width = "0%";
+  void fill.offsetWidth;
+  fill.style.transition = `width ${ms}ms linear`;
+  fill.style.width = "100%";
 
   autoTimer = setTimeout(() => {
     showSlide(activeSlideNum + 1);
   }, ms);
 }
 
+function resetProgressBar() {
+  const fill = document.getElementById("progressFill");
+  fill.style.transition = "none";
+  fill.style.width = "0%";
+}
+
 function toggleFullscreen() {
-  const frame = document.getElementById("slideFrame");
-  if (!document.fullscreenElement) frame.requestFullscreen?.();
-  else document.exitFullscreen?.();
+  const target = document.documentElement;
+  if (!document.fullscreenElement) {
+    target.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
 }
 
 function showToast(msg) {
@@ -174,6 +210,6 @@ function showToast(msg) {
   if (!el) return;
   el.textContent = msg;
   el.style.display = "block";
-  clearTimeout(window.__t);
-  window.__t = setTimeout(() => (el.style.display = "none"), 2600);
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => (el.style.display = "none"), 2400);
 }
