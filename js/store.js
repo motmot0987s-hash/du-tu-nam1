@@ -1,7 +1,7 @@
 // Kho dữ liệu dùng chung cho Hệ thống Học tập 3 Năm Dự Tu (Trang Tổng hợp, Slide Động & Admin CMS)
 
-const DUTU_CATALOG_VERSION = "2026.12.02-v5-year3fix";
-const DUTU_ASSET_VER = "20261202v5";
+const DUTU_CATALOG_VERSION = "2026.12.02-v6-layoutfix";
+const DUTU_ASSET_VER = "20261202v6";
 
 const DUTU_KEYS = {
   TOPICS: "dutu_topics_v1",
