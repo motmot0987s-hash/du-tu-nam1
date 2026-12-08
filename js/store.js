@@ -1,7 +1,7 @@
 // Kho dữ liệu dùng chung cho Hệ thống Học tập 3 Năm Dự Tu (Trang Tổng hợp, Slide Động & Admin CMS)
 
-const DUTU_CATALOG_VERSION = "2026.12.02-v6-layoutfix";
-const DUTU_ASSET_VER = "20261202v6";
+const DUTU_CATALOG_VERSION = "2026.12.08-v7-year3";
+const DUTU_ASSET_VER = "20261208v7";
 
 const DUTU_KEYS = {
   TOPICS: "dutu_topics_v1",
@@ -70,9 +70,9 @@ const DEFAULT_ORIENTATION = [
       "Tổng kiểm tra toàn diện 7 chuẩn mực Giáo luật Điều 241, Triệt 1 và Điều 1029 cùng Cha Linh hướng.",
       "Ôn luyện tri thức Giáo lý Hội Thánh Công giáo, Kinh Thánh và kỹ năng ngoại ngữ – mục vụ.",
       "Dìu dắt anh em Lớp Dự Tu Năm 1 & Năm 2 trong tinh thần huynh đệ liên lớp và phục vụ giáo xứ.",
-      "Sẵn sàng nhận bộ Đề tài Năm 3 (Ban Giảng huấn có thể cập nhật trực tiếp bài giảng trong Admin)."
+      "Hoàn thành trọn vẹn 9 Đề tài Năm Thứ Ba: Căn tính Linh mục, Ba Sứ vụ, Thánh Thể, Truyền giáo, Ba Lời Khuyên & 7 Điều kiện."
     ],
-    topicCountLabel: "Khung Định hướng & Bài chung"
+    topicCountLabel: "9 Đề tài • 180 Slides"
   }
 ];
 
@@ -102,7 +102,7 @@ const DEFAULT_REFERENCES = [
     group: "Bộ Đề tài 3 Lớp",
     title: "Đề tài học hỏi Lớp Dự Tu Năm Thứ Ba",
     author: "Ban Mục vụ Ơn gọi GP. Vinh",
-    desc: "Hiện đã có Bài chung 3 lớp I–II–III (20 slides). Để soạn các đề tài riêng Năm 3, hãy tải file Năm 3 hoặc gắn link Drive đầy đủ trong Admin.",
+    desc: "Trọn bộ 9 đề tài thuyết trình 180 slides (kèm gợi ý trả lời mọi câu hỏi thảo luận, thống kê & Giáo luật 1983).",
     url: "#topicsSection?year=3",
     linkLabel: "Xem phần Lớp Năm 3",
     isInternal: true
